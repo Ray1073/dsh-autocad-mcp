@@ -1,6 +1,8 @@
 # 安装说明（给别人测试用）
 
 这是一个 DSH 插件：在选定工作区的会话里，把 AutoCAD MCP 的工具（`mcp__autocad__*`）挂进来。
+仓库：<https://github.com/Ray1073/dsh-autocad-mcp>
+
 它通过 `file_ipc` 连本机正在运行的 AutoCAD。**只在 Windows 上用**，要求 **DSH 0.4.0 系列**——
 现在只有 0.4.0-rc.1（package.json 里 `engines.dsh` 是 `^0.4.0-rc.1`，实测就在它上面；
 这个范围也收以后的 0.4.0 正式版和 0.4.x）。
