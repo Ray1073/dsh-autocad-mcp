@@ -10,6 +10,7 @@
 - 版本：3.2.0（见 `autocad-mcp-main/pyproject.toml`）；本仓库的 `autocad-mcp-main/` 是它的源码快照。
 - 许可：**MIT**，全文见 [`autocad-mcp-main/LICENSE`](autocad-mcp-main/LICENSE)
   （Copyright (c) 2024 AutoCAD MCP Server Contributors）。
+- MIT 要求在副本里保留上面的版权声明和许可声明；`autocad-mcp-main/LICENSE` 原样保留在它的源码目录里。
 - 改动：没有改它的业务代码。本插件只在外面加了包装层：`index.js`、`client.js`、
   `cad_server_entry.py`、`cordis.patch.yml`、`locale/`、`skills/`。
 - `autocad-mcp-main/` 自带的 README、测试、`lisp-code/`（AutoLISP 脚本）等也一并归上游作者，
@@ -39,4 +40,4 @@
   没有复制它的代码。
 - 运行环境是 DeepSeek Harness（DSH）；本仓库不包含它的代码。
 - P&ID 那组工具要另外装 CAD Tools Online 的 CTO P&ID 符号库（`C:\PIDv4-CTO\`），
-  不随本仓库分发。
+  不随本仓库分发；本仓库也没有放它的图块/图纸文件（上游 README 也提醒过要把它留在仓库外）。

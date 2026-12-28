@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Loads AutoCAD MCP tools only for DSH sessions in the workspaces you choose.",
+  "license": "GPL-3.0-only",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -21,7 +22,9 @@
     "icon.svg",
     "README.md",
     "INSTALL.md",
-    "skills"
+    "skills",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
     "dsh": "^0.4.0-rc.1"

@@ -59,6 +59,8 @@
 
 ## 许可
 
-本仓库按 **GPL-3.0** 发布，全文见 [LICENSE](LICENSE)。
+Copyright (C) 2026 Ray1073
+
+本仓库按 **GPL-3.0-only** 发布，全文见 [LICENSE](LICENSE)。
 随仓库分发的第三方源码（autocad-mcp 3.2.0，MIT）及其它依赖的许可声明见
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
