@@ -4,8 +4,9 @@
 仓库：<https://github.com/Ray1073/dsh-autocad-mcp>
 
 它通过 `file_ipc` 连本机正在运行的 AutoCAD。**只在 Windows 上用**，要求 **DSH 0.4.0 系列**——
-现在只有 0.4.0-rc.1（package.json 里 `engines.dsh` 是 `^0.4.0-rc.1`，实测就在它上面；
-这个范围也收以后的 0.4.0 正式版和 0.4.x）。
+现在只有 0.4.0-rc.1（package.json 里 `engines.dsh` 是 `^0.4.0-rc.1`；这个范围也收以后的 0.4.0 正式版和 0.4.x）。
+
+**测试环境**：Windows 11 专业版 64 位 + DSH 0.4.0-rc.1 + AutoCAD 2026 完整版。其它版本没测过。
 
 > 先拿一张**副本**图试。`drawing.create` 会清空当前图，`system.execute_lisp` 能跑任意 AutoLISP；别上正式图。
 > 上游的 `native_qualification` 报 `different_build`（只认证过 LT 2027），现在只是测试，不是正式放行。
@@ -28,7 +29,7 @@
 
 ## 2. 自己建 Python 环境
 
-收到的 `.venv-cad` 是我这台机器建的（里面记着本机路径），**不要直接用**，重建：
+`.venv-cad` 不要直接拷别人的（里面记着对方机器的路径），在自己机器上重建：
 
 ```powershell
 cd <...>\dsh-autocad-mcp
@@ -67,12 +68,7 @@ Remove-Item .\.venv-cad -Recurse -Force -ErrorAction SilentlyContinue   # 收到
    - 报 `WORKER_NOT_RUNNING...` → 调 `mcp__autocad__system`，`operation: "worker"`，
      `data: {"action":"prepare","drawing":"<副本图的绝对路径>"}`，
      会得到一个 `C:\temp\pcad-worker-XXXX.scr`。
-3. 把这个脚本跑进那张图里，二选一：
-   - 在 AutoCAD 命令行敲 `_.SCRIPT`，选这个 `.scr`；
-   - 或让它自己后台发（不抢前台，PostMessage）：
-     ```powershell
-     .\.venv-cad\Scripts\python.exe .\_check\cad_post_worker_bootstrap.py C:\temp\pcad-worker-XXXX.scr
-     ```
+3. 把这个脚本跑进那张图里：在 AutoCAD 命令行敲 `_.SCRIPT`，选这个 `.scr`。
 4. 再调 `system.status`：`backend: file_ipc`、worker `idle` 就成了。
 5. worker 空闲 30 分钟会停；下次重开 AutoCAD / 空闲停掉后，再做一次第 2~4 步。
 
@@ -86,7 +82,6 @@ Remove-Item .\.venv-cad -Recurse -Force -ErrorAction SilentlyContinue   # 收到
 
 ## 出问题先看
 
-- 插件日志：`dsh-autocad-mcp\_check\dsh-cad-plugin.log`（记每个会话是否本工作区、挂上/卸下）。
 - 工具没出现：插件启用了没？「设置 → 工作区挂载」勾对没？会话的工作目录是不是在那个工作区里？
   在插件页停用再启用一下 = 重载。
 - 第一次调工具卡住不回：启动壳 `cad_server_entry.py` 没有被用上（`index.js` 默认会带上它）。

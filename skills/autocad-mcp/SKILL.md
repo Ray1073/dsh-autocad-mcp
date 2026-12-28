@@ -14,10 +14,7 @@
    a. 调 `mcp__autocad__system`：
       `{"operation": "worker", "data": {"action": "prepare", "drawing": "<图纸的绝对路径>"}}`
       会返回 `script`（一般是 `C:\temp\pcad-worker-XXXX.scr`）。
-   b. 把这个脚本发进 AutoCAD，二选一：
-      - **后台发（推荐）**：在本插件目录下执行
-        `.venv-cad\Scripts\python.exe _check\cad_post_worker_bootstrap.py <script 路径>`
-      - 或在 AutoCAD 命令行敲 `_.SCRIPT`，选中那个 `.scr` 文件。
+   b. 在 AutoCAD 命令行敲 `_.SCRIPT`，选中那个 `.scr` 文件。
       **不要**用 CUA 的 typeText / 键盘模拟去敲：会打残命令（变成别的命令）。
    c. 再调 `status`，看到 worker `state: "idle"` 才能开始画。
 4. 若报 `WORKER_EXISTING_INTENT_RECONCILE_REQUIRED`：旧 worker 的 lock 没清。
