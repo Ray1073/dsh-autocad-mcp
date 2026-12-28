@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AutoCAD drawing",
+    "description": "Connects AutoCAD MCP to the workspaces you choose, adding eight mcp__autocad__ tool groups: drawing, entity, layer, block, annotation, pid, view and system. Tools load only for sessions in the workspaces selected under Settings → Workspace mounting and stay out of other workspaces' context. AutoCAD must be open on a drawing; the default file_ipc backend never falls back to headless ezdxf."
+  }
+}

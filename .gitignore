@@ -1,0 +1,11 @@
+# 本机专用（不进 Git）
+.venv-cad/
+_check/
+总结.md
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 日志/临时文件
+*.log

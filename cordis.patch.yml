@@ -1,0 +1,24 @@
+# AutoCAD MCP：只在这个工作区的会话里按 agent 挂载（index.js 里按 cwd 判定）。
+# 没有一条全局的 mcp-client 行，所以别的会话不会加载这些工具定义。
+#
+# 这里不写机器的绝对路径。index.js 以自己所在的位置为基准算默认值：
+#   工作区（没给 workspaceRoots 时） = 插件目录的上一级
+#   python                          = <插件目录>/.venv-cad/Scripts/python.exe
+#   启动壳                          = <插件目录>/cad_server_entry.py
+# 日志默认 <插件目录>/_check/dsh-cad-plugin.log
+# 要换位置，就在 config 里加 workspaceRoots / mcp.command / mcp.args / logFile。
+- insert:
+    - id: autocad-mcp-session
+      name: dsh-autocad-mcp
+      config:
+        pollMs: 1000
+        mcp:
+          serverName: autocad
+          transport: stdio
+          env:
+            AUTOCAD_MCP_BACKEND: file_ipc
+            PYTHONIOENCODING: utf-8
+            PYTHONUTF8: '1'
+          toolLoading: eager
+          toolCallTimeoutMs: 120000
+          failOnStartupError: false

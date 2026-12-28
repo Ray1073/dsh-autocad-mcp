@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AutoCAD 制图",
+    "description": "给选定的工作区接上 AutoCAD MCP：mcp__autocad__ 下有 drawing、entity、layer、block、annotation、pid、view、system 8 组工具。只有「设置 → 工作区挂载」里勾选的工作区会话会加载这些工具，别的工区看不到也不占上下文。用之前要先在 AutoCAD 里打开一张图；默认只走真实 AutoCAD（file_ipc），不会偷偷换成无图的 ezdxf。"
+  }
+}
