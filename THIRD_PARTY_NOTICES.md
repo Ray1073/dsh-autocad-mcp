@@ -11,8 +11,11 @@
 - 许可：**MIT**，全文见 [`autocad-mcp-main/LICENSE`](autocad-mcp-main/LICENSE)
   （Copyright (c) 2024 AutoCAD MCP Server Contributors）。
 - MIT 要求在副本里保留上面的版权声明和许可声明；`autocad-mcp-main/LICENSE` 原样保留在它的源码目录里。
-- 改动：没有改它的业务代码。本插件只在外面加了包装层：`index.js`、`client.js`、
-  `cad_server_entry.py`、`cordis.patch.yml`、`locale/`、`skills/`。
+- 改动：本插件在外面加了包装层：`index.js`、`client.js`、`cad_server_entry.py`、`cordis.patch.yml`、`locale/`、`skills/`。
+- 对上游客复制改了一处（2027-01-01）：`autocad-mcp-main/src/autocad_mcp/server.py` 里 8 个工具的
+  `@mcp.tool(annotations=...)` 补上了 `destructiveHint`、`idempotentHint`、`openWorldHint` 三个提示
+  （每个工具的四个提示都是显式 true/false；`system` 的 `readOnlyHint` 由 true 改为 false，因为它能执行
+  AutoLISP、管理 worker/作业，并非只读）。这是按 M8ven 的质量建议补的；其余上游代码没动。
 - `autocad-mcp-main/` 自带的 README、测试、`lisp-code/`（AutoLISP 脚本）等也一并归上游作者，
   并保留原来的 LICENSE 文件。
 

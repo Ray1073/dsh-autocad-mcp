@@ -31,7 +31,16 @@ mcp = FastMCP("autocad-mcp")
 # ==========================================================================
 
 
-@mcp.tool(annotations={"title": "AutoCAD Drawing Operations", "readOnlyHint": False}, structured_output=False)
+@mcp.tool(
+    annotations={
+        "title": "AutoCAD Drawing Operations",
+        "readOnlyHint": False,
+        "destructiveHint": True,
+        "idempotentHint": False,
+        "openWorldHint": False,
+    },
+    structured_output=False,
+)
 @_safe("drawing")
 async def drawing(
     operation: str,
@@ -86,7 +95,16 @@ async def drawing(
 # ==========================================================================
 
 
-@mcp.tool(annotations={"title": "AutoCAD Entity Operations", "readOnlyHint": False}, structured_output=False)
+@mcp.tool(
+    annotations={
+        "title": "AutoCAD Entity Operations",
+        "readOnlyHint": False,
+        "destructiveHint": True,
+        "idempotentHint": False,
+        "openWorldHint": False,
+    },
+    structured_output=False,
+)
 @_safe("entity")
 async def entity(
     operation: str,
@@ -196,7 +214,16 @@ async def entity(
 # ==========================================================================
 
 
-@mcp.tool(annotations={"title": "AutoCAD Layer Operations", "readOnlyHint": False}, structured_output=False)
+@mcp.tool(
+    annotations={
+        "title": "AutoCAD Layer Operations",
+        "readOnlyHint": False,
+        "destructiveHint": True,
+        "idempotentHint": False,
+        "openWorldHint": False,
+    },
+    structured_output=False,
+)
 @_safe("layer")
 async def layer(
     operation: str,
@@ -245,7 +272,16 @@ async def layer(
 # ==========================================================================
 
 
-@mcp.tool(annotations={"title": "AutoCAD Block Operations", "readOnlyHint": False}, structured_output=False)
+@mcp.tool(
+    annotations={
+        "title": "AutoCAD Block Operations",
+        "readOnlyHint": False,
+        "destructiveHint": True,
+        "idempotentHint": False,
+        "openWorldHint": False,
+    },
+    structured_output=False,
+)
 @_safe("block")
 async def block(
     operation: str,
@@ -294,7 +330,16 @@ async def block(
 # ==========================================================================
 
 
-@mcp.tool(annotations={"title": "AutoCAD Annotation Operations", "readOnlyHint": False}, structured_output=False)
+@mcp.tool(
+    annotations={
+        "title": "AutoCAD Annotation Operations",
+        "readOnlyHint": False,
+        "destructiveHint": False,
+        "idempotentHint": False,
+        "openWorldHint": False,
+    },
+    structured_output=False,
+)
 @_safe("annotation")
 async def annotation(
     operation: str,
@@ -348,7 +393,16 @@ async def annotation(
 # ==========================================================================
 
 
-@mcp.tool(annotations={"title": "P&ID Operations (CTO Library)", "readOnlyHint": False}, structured_output=False)
+@mcp.tool(
+    annotations={
+        "title": "P&ID Operations (CTO Library)",
+        "readOnlyHint": False,
+        "destructiveHint": False,
+        "idempotentHint": False,
+        "openWorldHint": False,
+    },
+    structured_output=False,
+)
 @_safe("pid")
 async def pid(
     operation: str,
@@ -424,7 +478,16 @@ async def pid(
 # ==========================================================================
 
 
-@mcp.tool(annotations={"title": "AutoCAD View Operations", "readOnlyHint": True}, structured_output=False)
+@mcp.tool(
+    annotations={
+        "title": "AutoCAD View Operations",
+        "readOnlyHint": True,
+        "destructiveHint": False,
+        "idempotentHint": True,
+        "openWorldHint": False,
+    },
+    structured_output=False,
+)
 @_safe("view")
 async def view(
     operation: str,
@@ -493,7 +556,16 @@ def _launched_jobs():
         return {"error": str(e)}
 
 
-@mcp.tool(annotations={"title": "AutoCAD MCP System", "readOnlyHint": True}, structured_output=False)
+@mcp.tool(
+    annotations={
+        "title": "AutoCAD MCP System",
+        "readOnlyHint": False,
+        "destructiveHint": True,
+        "idempotentHint": False,
+        "openWorldHint": False,
+    },
+    structured_output=False,
+)
 @_safe("system")
 async def system(
     operation: str,
