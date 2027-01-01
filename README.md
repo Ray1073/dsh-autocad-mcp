@@ -2,6 +2,8 @@
 
 # AutoCAD 制图
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/ray1073-dsh-autocad-mcp)](https://m8ven.ai/mcp/ray1073/dsh-autocad-mcp?s=readme)
+
 把 AutoCAD MCP（autocad-mcp 3.2.0）接进选定的 DSH 工作区。
 
 - 在选定工作区（默认 = 插件目录的上一级）或它下面的目录里工作的会话，会在自己的作用域里挂上 MCP 客户端，露出 8 组工具：`mcp__autocad__drawing`、`entity`、`layer`、`block`、`annotation`、`pid`、`view`、`system`。
