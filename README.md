@@ -2,7 +2,7 @@
 
 # AutoCAD 制图
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/ray1073-dsh-autocad-mcp-mu6uyv?v=3c1c3856f8bdd7274b645337858b9695)](https://m8ven.ai/mcp/ray1073/dsh-autocad-mcp-mu6uyv?s=readme)
+[![M8ven Score](https://m8ven.ai/badge/mcp/ray1073-dsh-autocad-mcp-mu6uyv?v=3c1c3856f8bdd7274b645337858b9695)](https://m8ven.ai/mcp/ray1073/dsh-autocad-mcp?s=readme)
 
 把 AutoCAD MCP（autocad-mcp 3.2.0）接进选定的 DSH 工作区。
 
