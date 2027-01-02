@@ -59,3 +59,9 @@ Copyright (C) 2026 Ray1073
 本仓库按 **GPL-3.0-only** 发布，全文见 [LICENSE](LICENSE)。
 随仓库分发的第三方源码（autocad-mcp 3.2.0，MIT）及其它依赖的许可声明见
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 致谢
+
+- [puran-water/autocad-mcp](https://github.com/puran-water/autocad-mcp)（MIT）的作者与贡献者：本插件封装并随仓库分发其源码 3.2.0。
+- [Yuuyuko-uu/dsh-fish-memory](https://github.com/Yuuyuko-uu/dsh-fish-memory)：按 agent 作用域挂工具的设计思路参考了它。
+- 完整来源、版本与改动记录见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
