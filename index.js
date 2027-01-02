@@ -1,6 +1,6 @@
 // dsh-autocad-mcp — 只对选定工作区的会话，按 agent 作用域挂载 AutoCAD MCP 客户端。
 //
-// 做法照 dsh-fish-memory：在属于目标工作区的 agent.ctx 上挂插件，注册的工具只对该 agent
+// 只对选定工作区生效：在属于目标工作区的 agent.ctx 上挂插件，注册的工具只对该 agent
 // 可见；agent 换了、会话不在了、或者不在本工作区，就把它卸掉。别的 agent 从来没挂过，
 // 看不到这些工具定义，也就不占它们的上下文。
 import { appendFileSync, readFileSync, realpathSync } from 'node:fs'

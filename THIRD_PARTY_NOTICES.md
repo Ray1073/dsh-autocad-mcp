@@ -38,9 +38,6 @@
 
 ## 其它说明
 
-- “按 agent 作用域挂工具 / 只在选中的工作区里出现”的写法，参考了
-  [dsh-fish-memory](https://github.com/Yuuyuko-uu/dsh-fish-memory)（作者 Yuuyuko-uu）的设计思路；
-  没有复制它的代码。
 - 运行环境是 DeepSeek Harness（DSH）；本仓库不包含它的代码。
 - P&ID 那组工具要另外装 CAD Tools Online 的 CTO P&ID 符号库（`C:\PIDv4-CTO\`），
   不随本仓库分发；本仓库也没有放它的图块/图纸文件（上游 README 也提醒过要把它留在仓库外）。
